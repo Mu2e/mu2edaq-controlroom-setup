@@ -88,7 +88,7 @@ This sends the files from `server/` plus `config/controlroom.yaml` and `config/a
 ~/.crs
 ```
 
-It also installs a PATH stanza in `~/.bash_profile` and symlinks app start/stop scripts into `~/controlroom/bin` when the app checkout exists.
+It also installs a PATH stanza in `~/.bash_profile` (or in `~/.mu2edaq/local/env.sh` when `~/.bash_profile` is a mu2edaq-bootstrap managed stub; this package is deprecated in favour of [mu2edaq-bootstrap](https://github.com/Mu2e/mu2edaq-bootstrap)) and symlinks app start/stop scripts into `~/controlroom/bin` when the app checkout exists.
 
 Then generate desktop launchers:
 

@@ -1,5 +1,18 @@
 # mu2edaq-controlroom-setup
 
+> **Deprecated.** This package is not the current control room system.
+> It is kept for reference; it has not been removed.
+>
+> - `server/install-controlroom.sh` (run by `crs-remote install`) appends a
+>   `# >>> mu2edaq-controlroom >>>` block to `~/.bash_profile`. That block is
+>   **not compatible** with the managed login files from mu2edaq-bootstrap.
+> - mu2edaq-bootstrap replaces `~/.bash_profile` with a frozen stub, and adopts
+>   the block into `~/.mu2edaq/local/env.sh` when it installs. On an account
+>   that is already managed (its `~/.bash_profile` contains
+>   `# Managed by mu2edaq-bootstrap`), `install-controlroom.sh` leaves the stub
+>   alone and writes the PATH line to `~/.mu2edaq/local/env.sh` instead.
+> - Go here instead: <https://github.com/Mu2e/mu2edaq-bootstrap>
+
 Setup and management tooling for the Mu2e DAQ control room: six VNC
 viewport sessions on the DAQ cluster, remote orchestration from an
 external machine through the FNAL gateway, client-side ssh tunnel

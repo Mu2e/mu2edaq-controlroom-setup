@@ -21,6 +21,15 @@
     <main class="content">
       <h1>Install and Setup</h1>
 
+      <div class="notice">
+        <p><strong>Deprecated.</strong> mu2edaq-controlroom-setup is not the current control room system.</p>
+        <ul>
+          <li><code>install-controlroom.sh</code> appends a <code># &gt;&gt;&gt; mu2edaq-controlroom &gt;&gt;&gt;</code> block to <code>~/.bash_profile</code>. That block is not compatible with the managed login files from mu2edaq-bootstrap.</li>
+          <li>mu2edaq-bootstrap replaces <code>~/.bash_profile</code> with a frozen stub, and adopts the block into <code>~/.mu2edaq/local/env.sh</code> when it installs. On an account that is already managed (its <code>~/.bash_profile</code> contains <code># Managed by mu2edaq-bootstrap</code>), <code>install-controlroom.sh</code> leaves the stub alone and writes the PATH line to <code>~/.mu2edaq/local/env.sh</code> instead.</li>
+          <li>Go here instead: <a href="https://github.com/Mu2e/mu2edaq-bootstrap">https://github.com/Mu2e/mu2edaq-bootstrap</a></li>
+        </ul>
+      </div>
+
       <h2 id="prerequisites">Prerequisites</h2>
       <p>On the client machine, use Python 3.9 or newer, Kerberos credentials for the FNAL gateway and DAQ hosts, SSH access through <code>mu2egateway01.fnal.gov</code>, and a VNC client.</p>
       <p>On macOS, <code>crs-tunnel connect</code> uses <code>open vnc://localhost:PORT</code> by default. On Linux or Windows, install TigerVNC or provide another <code>vncviewer</code>.</p>
@@ -39,7 +48,7 @@ venv/bin/crs-remote install --all</code></pre>
 ~/controlroom/etc
 ~/controlroom/log
 ~/.crs</code></pre>
-      <p>It also adds <code>~/controlroom/bin</code> to <code>~/.bash_profile</code> and symlinks app start/stop scripts into <code>~/controlroom/bin</code> when the app checkout exists.</p>
+      <p>It also adds <code>~/controlroom/bin</code> to <code>~/.bash_profile</code> (or to <code>~/.mu2edaq/local/env.sh</code> on a mu2edaq-bootstrap managed account) and symlinks app start/stop scripts into <code>~/controlroom/bin</code> when the app checkout exists.</p>
 
       <h2 id="desktop-provisioning">Provision Desktop Launchers</h2>
       <pre><code>venv/bin/crs-remote provision --all</code></pre>

@@ -3,6 +3,20 @@
 install\-controlroom.sh \- install the control room bin area on a DAQ host
 .SH SYNOPSIS
 .B install\-controlroom.sh
+.SH DEPRECATION
+mu2edaq\-controlroom\-setup is not the current control room system.
+The
+.B ">>> mu2edaq\-controlroom >>>"
+block this script appends to
+.B ~/.bash_profile
+is not compatible with the managed login files from
+.BR mu2edaq\-bootstrap ,
+which replaces
+.B ~/.bash_profile
+with a frozen stub and adopts the block into
+.B ~/.mu2edaq/local/env.sh
+when it installs.
+Use https://github.com/Mu2e/mu2edaq\-bootstrap instead.
 .SH DESCRIPTION
 Runs
 .B on

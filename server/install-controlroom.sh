@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# DEPRECATED: mu2edaq-controlroom-setup is not the current control room
+# system. Use mu2edaq-bootstrap instead:
+#   https://github.com/Mu2e/mu2edaq-bootstrap
+# On a plain account this script appends a "# >>> mu2edaq-controlroom >>>"
+# block to ~/.bash_profile. That block is not compatible with the managed
+# login files from mu2edaq-bootstrap, which replaces ~/.bash_profile with
+# a frozen stub and adopts the block into ~/.mu2edaq/local/env.sh when it
+# installs. If ~/.bash_profile already carries the
+# "# Managed by mu2edaq-bootstrap" header, this script leaves it alone and
+# writes the PATH line to ~/.mu2edaq/local/env.sh instead.
+#
 # Install the control room bin area on a DAQ host.
 # Runs ON the DAQ host as the session-owner account, from inside an
 # unpacked payload directory (crs-remote install ships the payload via
