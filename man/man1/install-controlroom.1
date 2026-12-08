@@ -1,4 +1,4 @@
-.TH INSTALL\-CONTROLROOM 1 "2026-06-12" "Mu2e DAQ" "Mu2e DAQ Manual"
+.TH INSTALL\-CONTROLROOM 1 "2026-12-08" "Mu2e DAQ" "Mu2e DAQ Manual"
 .SH NAME
 install\-controlroom.sh \- install the control room bin area on a DAQ host
 .SH SYNOPSIS
@@ -32,7 +32,14 @@ into
 .IP 4. 4
 appends a marker-guarded, idempotent PATH stanza to
 .B ~/.bash_profile
-.RB ( ">>> mu2edaq\-controlroom >>>" );
+.RB ( ">>> mu2edaq\-controlroom >>>" ).
+If
+.B ~/.bash_profile
+contains the line
+.B "# Managed by mu2edaq\-bootstrap"
+it is left untouched and the same marker-guarded stanza is written to
+.B ~/.mu2edaq/local/env.sh
+instead;
 .IP 5. 4
 symlinks each application's standardized
 .BR start\-*.sh / stop\-*.sh

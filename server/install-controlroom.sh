@@ -5,7 +5,8 @@
 # tar over ssh and runs this script).
 #
 # Creates ~/controlroom/{bin,etc,log}, installs the server scripts and
-# configs, adds an idempotent PATH stanza to ~/.bash_profile, and
+# configs, adds an idempotent PATH stanza to ~/.bash_profile (or to
+# ~/.mu2edaq/local/env.sh on a bootstrap-managed account), and
 # symlinks each app's standardized start/stop scripts into the bin
 # area when the app's checkout exists on this host.
 set -euo pipefail
@@ -38,15 +39,24 @@ if [[ -f "$PAYLOAD_DIR/xstartup" ]]; then
 fi
 
 # --- PATH stanza (idempotent, marker-guarded) -----------------------------
+# On an account whose login files are managed by mu2edaq-bootstrap, the
+# ~/.bash_profile stub is frozen; the stanza goes to the bootstrap's
+# per-account ENV hook ~/.mu2edaq/local/env.sh instead.
 PROFILE="$HOME/.bash_profile"
 MARK_BEGIN="# >>> mu2edaq-controlroom >>>"
 MARK_END="# <<< mu2edaq-controlroom <<<"
+if [[ -f "$PROFILE" ]] && grep -qF "# Managed by mu2edaq-bootstrap" "$PROFILE"; then
+  PROFILE="$HOME/.mu2edaq/local/env.sh"
+  mkdir -p "$(dirname "$PROFILE")"
+  echo "  $HOME/.bash_profile is managed by mu2edaq-bootstrap; using $PROFILE"
+fi
 if [[ -f "$PROFILE" ]] && grep -qF "$MARK_BEGIN" "$PROFILE"; then
   echo "  PATH stanza already present in $PROFILE"
 else
   {
     echo ""
     echo "$MARK_BEGIN"
+    # shellcheck disable=SC2016  # literal $HOME/$PATH, expanded at login
     echo 'export PATH="$HOME/controlroom/bin:$PATH"'
     echo "$MARK_END"
   } >> "$PROFILE"
